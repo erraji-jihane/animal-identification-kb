@@ -21,3 +21,25 @@
        (then (ostrich ?x)))
   (R14 (if (bird ?x) (does-not-fly ?x) (swims ?x) (is-black-and-white ?x)) (then (penguin ?x)))
   (R15 (if (bird ?x) (is-good-flyer ?x)) (then (albatross ?x))))
+
+(facts
+  ;; cheetah
+  (has-hair chester) (eats-meat chester) (has-tawny-color chester) (has-dark-spots chester)
+  ;; tiger
+  (has-hair tara) (gives-milk tara) (has-pointed-teeth tara) (has-claws tara)
+  (has-forward-pointing-eyes tara) (has-tawny-color tara) (has-black-stripes tara)
+  ;; giraffe
+  (has-hair gerry) (has-hooves gerry) (has-long-legs gerry) (has-long-neck gerry)
+  (has-tawny-color gerry) (has-dark-spots gerry)
+  ;; zebra
+  (gives-milk zola) (chews-cud zola) (has-white-color zola) (has-black-stripes zola)
+  ;; ostrich
+  (has-feathers olive) (does-not-fly olive) (has-long-legs olive) (has-long-neck olive)
+  (is-black-and-white olive)
+  ;; penguin
+  (has-feathers pablo) (does-not-fly pablo) (swims pablo) (is-black-and-white pablo)
+  ;; albatross
+  (flies alba) (lays-eggs alba) (is-good-flyer alba)
+  ;; not enough facts to name the species
+  (has-hair mystery1) (has-tawny-color mystery1)
+  (has-hair mystery2) (eats-meat mystery2))
