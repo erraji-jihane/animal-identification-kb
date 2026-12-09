@@ -1,0 +1,23 @@
+;; animals.kb -- rules first, then facts
+
+(rules
+  (R1  (if (has-hair ?x)) (then (mammal ?x)))
+  (R2  (if (gives-milk ?x)) (then (mammal ?x)))
+  (R3  (if (has-feathers ?x)) (then (bird ?x)))
+  (R4  (if (flies ?x) (lays-eggs ?x)) (then (bird ?x)))
+  (R5  (if (mammal ?x) (eats-meat ?x)) (then (carnivore ?x)))
+  (R6  (if (mammal ?x) (has-pointed-teeth ?x) (has-claws ?x) (has-forward-pointing-eyes ?x))
+       (then (carnivore ?x)))
+  (R7  (if (mammal ?x) (has-hooves ?x)) (then (ungulate ?x)))
+  (R8  (if (mammal ?x) (chews-cud ?x)) (then (ungulate ?x)))
+  (R9  (if (mammal ?x) (carnivore ?x) (has-tawny-color ?x) (has-dark-spots ?x))
+       (then (cheetah ?x)))
+  (R10 (if (mammal ?x) (carnivore ?x) (has-tawny-color ?x) (has-black-stripes ?x))
+       (then (tiger ?x)))
+  (R11 (if (ungulate ?x) (has-long-legs ?x) (has-long-neck ?x) (has-tawny-color ?x) (has-dark-spots ?x))
+       (then (giraffe ?x)))
+  (R12 (if (ungulate ?x) (has-white-color ?x) (has-black-stripes ?x)) (then (zebra ?x)))
+  (R13 (if (bird ?x) (does-not-fly ?x) (has-long-legs ?x) (has-long-neck ?x) (is-black-and-white ?x))
+       (then (ostrich ?x)))
+  (R14 (if (bird ?x) (does-not-fly ?x) (swims ?x) (is-black-and-white ?x)) (then (penguin ?x)))
+  (R15 (if (bird ?x) (is-good-flyer ?x)) (then (albatross ?x))))
