@@ -27,6 +27,8 @@
 (R16 (if (is-hero ?x) (is-loyal ?x) (follows-a-partner ?x))                       (then (sidekick ?x)))
 (R17 (if (is-bad ?x) (is-hunter ?x))                                              (then (villain ?x)))
 (R18 (if (is-clever ?x) (is-annoying ?x) (never-gets-caught ?x))                  (then (trickster ?x)))
+(R19 (if (is-bad ?x) (obsessed-with-goal ?x))  (then (villain ?x)))
+(R20 (if (cares-for-others ?x))                (then (is-hero ?x)))
 
 )
 
