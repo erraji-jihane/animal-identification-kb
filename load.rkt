@@ -3,7 +3,7 @@
 (require racket/runtime-path)
 (provide (struct-out rule) facts rules facts-for rules-concluding rules-needing)
 
-(define-runtime-path kb-file "animals.kb")
+(define-runtime-path kb-file (or (getenv "KB") "animals.kb"))
 (define data (file->list kb-file))
 (define (block label) (rest (assq label data)))  
 (define facts (block 'facts))
