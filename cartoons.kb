@@ -1,7 +1,6 @@
 
 
 (rules 
-;; first batch 
 ;; -- traits
 (R1  (if (has-super-strength ?x))        (then (is-fighter ?x)))
 (R2  (if (fights-crime ?x))              (then (is-fighter ?x)))
