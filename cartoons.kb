@@ -28,7 +28,9 @@
 (R17 (if (is-bad ?x) (is-hunter ?x))                                              (then (villain ?x)))
 (R18 (if (is-clever ?x) (is-annoying ?x) (never-gets-caught ?x))                  (then (trickster ?x)))
 (R19 (if (is-bad ?x) (obsessed-with-goal ?x))  (then (villain ?x)))
-(R20 (if (cares-for-others ?x))                (then (is-hero ?x)))
+(R20 (if (is-bad ?x) (envies-others ?x))       (then (villain ?x)))
+(R21 (if (cares-for-others ?x))                (then (is-hero ?x)))
+(R22 (if (sacrifices-for-others ?x))           (then (is-hero ?x)))
 
 )
 
@@ -36,4 +38,44 @@
 
 
 (facts
+;; -- main hero
+
+;; spider-man 
+(wears-mask spider-man) (protects-people spider-man) (fights-crime spider-man)
+(has-super-strength spider-man) (keeps-identity-secret spider-man)
+
+;; snow white
+(cares-for-others snow-white)
+
+;; the little mermaid
+(cares-for-others ariel)
+
+;; tangled
+(sacrifices-for-others raiponce)
+
+;; frozen
+(sacrifices-for-others elsa)
+
+
+;; toothless (sidekick)
+(is-a-dragon toothless) (follows-a-partner toothless) (protects-people toothless)
+(acts-like-a-pet toothless) (cant-fly-alone toothless) (fights-crime toothless)
+
+
+
+
+
+
+
+
+;; -- villains
+
+;; snow white
+(is-mean evil-queen) (envies-others evil-queen)
+;; tangled
+(is-mean mother-gothel) (envies-others mother-gothel)
+;; the little mermaid
+(is-mean ursula) (obsessed-with-goal ursula)
+;; frozen
+(is-mean hans) (obsessed-with-goal hans)
 )
