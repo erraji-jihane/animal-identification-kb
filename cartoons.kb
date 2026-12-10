@@ -27,6 +27,7 @@
 (R16 (if (is-hero ?x) (is-loyal ?x) (follows-a-partner ?x))                       (then (sidekick ?x)))
 (R17 (if (is-bad ?x) (is-hunter ?x))                                              (then (villain ?x)))
 (R18 (if (is-clever ?x) (is-annoying ?x) (never-gets-caught ?x))                  (then (trickster ?x)))
+
 (R19 (if (is-bad ?x) (obsessed-with-goal ?x))  (then (villain ?x)))
 (R20 (if (is-bad ?x) (envies-others ?x))       (then (villain ?x)))
 (R21 (if (cares-for-others ?x))                (then (is-hero ?x)))
@@ -38,7 +39,7 @@
 
 
 (facts
-;; -- main hero
+;; -- MAIN HERO
 
 ;; spider-man 
 (wears-mask spider-man) (protects-people spider-man) (fights-crime spider-man)
@@ -56,21 +57,24 @@
 ;; frozen
 (sacrifices-for-others elsa)
 
+(cares-for-others blair-willows)
 
-;; toothless (sidekick)
+
+;; toothless (SIDEKICK)
 (is-a-dragon toothless) (follows-a-partner toothless) (protects-people toothless)
 (acts-like-a-pet toothless) (cant-fly-alone toothless) (fights-crime toothless)
 
+;; pink-panther (TRICKSTER)
+(plays-pranks pink-panther) (outsmarts-others pink-panther) (never-gets-caught pink-panther)
+(is-pink pink-panther) (annoys-others-on-purpose pink-panther)
 
 
-
-
-
-
-
-;; -- villains
+;; -- VILLANS
 
 ;; snow white
+;; tom
+(chases-others tom) (sets-traps tom) (is-mean tom)
+(never-catches-his-target tom) (wants-to-eat-others tom)
 (is-mean evil-queen) (envies-others evil-queen)
 ;; tangled
 (is-mean mother-gothel) (envies-others mother-gothel)
@@ -78,4 +82,9 @@
 (is-mean ursula) (obsessed-with-goal ursula)
 ;; frozen
 (is-mean hans) (obsessed-with-goal hans)
+
+;; CAN'T CONCLUDE 
+;; angelo (too few facts)
+(makes-clever-plans angelo) (outsmarts-adults angelo)
+
 )
