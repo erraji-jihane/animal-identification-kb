@@ -1,0 +1,22 @@
+
+
+
+(rules 
+;; first batch
+(R1 ( if (has_super_strenght ?x)) (then (is_fighter ?x)))
+(R2 ( if (fights_crime ?x)) (then (is-loyal ?x)))
+(R3 ( if (follows-a-partner ?x)) (then (is-loyal ?x)))
+(R4 ( if (acts-like-a-pet ?x)) (then (is-loyal ?x)))
+(R5 ( if (outsmarts-others ?x)) (then (is-clever ?x)))
+(R6 ( if (plays-pranks ?x)) (then (is-clever ?x)))
+(R7 ( if (makes-clever-plans ?x)) (then (is-clever ?x)))
+(R8 ( if (outsmarts-adults ?x)) (then (is-clever ?x)))
+(R9 ( if (annoys-others-on-purpose ?x)) (then (is-clever ?x)))
+(R10 (if (chases-others ?x) (sets-traps ?x)) (then (is-hunter ?x)))
+)
+
+
+
+
+(facts
+)
