@@ -4,115 +4,128 @@
 
 **What role does a cartoon character play in its show?**
 
-## 2. Characters and shows (all invented)
+## 2. Characters and shows
 
 | Character | Show | Short description | Final role |
 |---|---|---|---|
-| muscle-man | Power Pals | The hero's loyal best friend: brave, but not the strongest | sidekick |
-| chicken-head | Feather Valley | The main hero's old, wise mentor | mentor |
-| dark-lord | Shadow Kingdom | An evil ruler who wants to take over the world | villain |
-| the-savior | Sky Guardians | The strongest hero, the one who always saves the day | main-hero |
-| hooded-stranger | Shadow Kingdom | A mysterious hooded figure fighting the dark-lord; we don't know enough to tell his exact role | none (incomplete, stops at is-hero) |
+| spider-man | Spider-Man: The Animated Series (Marvel) | A masked hero who keeps his identity secret and stops criminals | main-hero |
+| toothless | How to Train Your Dragon | Hiccup's loyal dragon, who fights by his side and protects him | sidekick |
+| tom | Tom and Jerry | A cat who keeps chasing Jerry and setting traps for him, and never catches him | villain |
+| pink-panther | The Pink Panther | A pink panther who plays clever pranks on people and never gets caught | trickster |
+| angelo | Angelo Rules | A kid who always comes up with clever plans; we give too few facts to name his role | none (incomplete, stops at is-clever) |
 
 ## 3. Basic observations
 
-| Observation | Meaning |
-|---|---|
-| has-big-muscles | Very muscular body |
-| is-bald | Has no hair |
-| wears-hero-uniform | Wears a superhero uniform |
-| is-funny | Jokes around with his friends |
-| gets-serious-in-fights | Switches to serious when it matters |
-| has-super-strength | Has inhuman strength |
-| has-long-beard | Long mustache and facial hair |
-| is-old | Elderly |
-| is-calm | Never panics, speaks slowly |
-| lives-in-temple | His home is a temple |
-| has-dark-aura | Gives off a dark, scary presence |
-| wears-all-black | Dressed completely in black |
-| wears-mask | Hides his face behind a mask |
-| wants-to-harm-people | Tries to hurt others |
-| loves-sushi | His favourite food is sushi |
-| is-loved-by-everyone | Everyone in his world admires him |
-| is-strongest | The strongest in his universe |
-| fights-crime | Solves the problems and stops the crimes |
-| never-lost-a-fight | Undefeated |
-| is-selfless | Always puts others first |
+| Observation | Meaning | Seen in |
+|---|---|---|
+| wears-mask | Hides his face behind a mask | spider-man |
+| protects-people | Keeps others safe | spider-man, toothless |
+| fights-crime | Fights the bad guys | spider-man, toothless |
+| has-super-strength | Much stronger than a normal person | spider-man |
+| keeps-identity-secret | Nobody knows who he really is | spider-man |
+| is-a-dragon | Is a dragon | toothless |
+| follows-a-partner | Always sticks with one main character | toothless |
+| acts-like-a-pet | Playful, behaves like a pet | toothless |
+| cant-fly-alone | Needs his rider to fly | toothless |
+| chases-others | Keeps running after another character | tom |
+| sets-traps | Builds traps to catch someone | tom |
+| is-mean | Wants to hurt or bully others | tom |
+| never-catches-his-target | Never manages to catch who he chases | tom |
+| wants-to-eat-jerry | His goal is to eat Jerry | tom |
+| plays-pranks | Plays tricks on others | pink-panther |
+| outsmarts-others | Beats others by being smarter | pink-panther |
+| never-gets-caught | Always gets away in the end | pink-panther |
+| is-pink | His colour is pink | pink-panther |
+| annoys-others-on-purpose | Bothers people on purpose | pink-panther |
+| makes-clever-plans | Comes up with smart plans to get what he wants | angelo |
+| outsmarts-adults | Beats the adults around him by being smarter | angelo |
 
 ## 4. In-between conclusions
 
 | In-between conclusion | Meaning | Concluded by |
 |---|---|---|
-| is-fighter | Strong and good in a fight | R1, R2, R3 |
-| is-wise | Old and full of wisdom | R4, R5 |
-| is-feared | Scary to others | R6, R7 |
-| is-hero | On the good side | R8, R9, R10 |
+| is-fighter | Strong and fights the bad guys | R1, R2 |
+| is-loyal | Stays faithful to someone | R3, R4 |
+| is-clever | Smart and good at tricking others | R5, R6, R7, R8 |
+| is-annoying | Bothers others | R9 |
+| is-hunter | Hunts down another character | R10 |
+| is-hero | On the good side | R11, R12 |
+| is-bad | On the bad side | R13, R14 |
 
 ## 5. Final answers
 
 | Final answer | Meaning | Concluded by |
 |---|---|---|
-| main-hero | The star of the show | R11 |
-| sidekick | The hero's number two | R12 |
-| villain | The main bad guy | R13 |
-| mentor | The one who guides the hero | R14 |
+| main-hero | The star hero of the show | R15 |
+| sidekick | The hero's loyal partner | R16 |
+| villain | The main bad guy | R17 |
+| trickster | The clever prankster who always gets away | R18 |
 
-## 6. Rules (draft)
+## 6. Rules
 
-**Trait Identification (R1–R7).** These rules work out a character's traits from what we can see.
+**Trait Identification (R1–R10).** These rules work out a character's traits from what we can see.
 
 - R1: IF ?x has super strength THEN ?x is a fighter
-- R2: IF ?x is the strongest THEN ?x is a fighter
-- R3: IF ?x has big muscles AND ?x gets serious in fights THEN ?x is a fighter
-- R4: IF ?x is old AND ?x is calm THEN ?x is wise
-- R5: IF ?x has a long beard AND ?x lives in a temple THEN ?x is wise
-- R6: IF ?x has a dark aura AND ?x wears a mask THEN ?x is feared
-- R7: IF ?x wears all black AND ?x wants to harm people THEN ?x is feared
+- R2: IF ?x fights crime THEN ?x is a fighter
+- R3: IF ?x follows a partner THEN ?x is loyal
+- R4: IF ?x acts like a pet THEN ?x is loyal
+- R5: IF ?x outsmarts others THEN ?x is clever
+- R6: IF ?x plays pranks THEN ?x is clever
+- R7: IF ?x makes clever plans THEN ?x is clever
+- R8: IF ?x outsmarts adults THEN ?x is clever
+- R9: IF ?x annoys others on purpose THEN ?x is annoying
+- R10: IF ?x chases others AND ?x sets traps THEN ?x is a hunter
 
-**Side Identification (R8–R10).** These rules decide whether a character is on the good side.
+**Side Identification (R11–R14).** These rules decide whether a character is on the good side or the bad side.
 
-- R8: IF ?x is selfless AND ?x is a fighter THEN ?x is a hero
-- R9: IF ?x wears a hero uniform AND ?x is a fighter THEN ?x is a hero
-- R10: IF ?x fights crime THEN ?x is a hero
+- R11: IF ?x is a fighter AND ?x protects people THEN ?x is a hero
+- R12: IF ?x is loyal AND ?x protects people THEN ?x is a hero
+- R13: IF ?x is mean THEN ?x is bad
+- R14: IF ?x wants to eat Jerry THEN ?x is bad
 
-**Role Identification (R11–R14).** These rules combine traits to find the character's final role.
+**Role Identification (R15–R18).** These rules combine traits to find the character's final role.
 
-- R11: IF ?x is a hero AND ?x is a fighter AND ?x is the strongest AND ?x is loved by everyone THEN ?x is the main hero
-- R12: IF ?x is a hero AND ?x is a fighter AND ?x is funny THEN ?x is a sidekick
-- R13: IF ?x is feared AND ?x wants to harm people THEN ?x is a villain
-- R14: IF ?x is wise AND ?x lives in a temple THEN ?x is a mentor
+- R15: IF ?x is a hero AND ?x is a fighter AND ?x wears a mask AND ?x keeps his identity secret THEN ?x is the main hero
+- R16: IF ?x is a hero AND ?x is loyal AND ?x follows a partner THEN ?x is a sidekick
+- R17: IF ?x is bad AND ?x is a hunter THEN ?x is a villain
+- R18: IF ?x is clever AND ?x is annoying AND ?x never gets caught THEN ?x is a trickster
 
 ## 7. Multistep reasoning (chains)
 
 | Character | Path | Result |
 |---|---|---|
-| muscle-man | has-super-strength → is-fighter (R1) → + wears-hero-uniform → is-hero (R9) → + is-funny → sidekick (R12) | sidekick |
-| the-savior | is-strongest → is-fighter (R2) → + is-selfless → is-hero (R8) → + is-loved-by-everyone → main-hero (R11) | main-hero |
-| dark-lord | has-dark-aura + wears-mask → is-feared (R6) → + wants-to-harm-people → villain (R13) | villain |
-| chicken-head | is-old + is-calm → is-wise (R4) → + lives-in-temple → mentor (R14) | mentor |
-| hooded-stranger | has-super-strength → is-fighter (R1) → + is-selfless → is-hero (R8) → stops | is-hero only |
+| spider-man | has-super-strength → is-fighter (R1) → + protects-people → is-hero (R11) → + wears-mask + keeps-identity-secret → main-hero (R15) | main-hero |
+| toothless | follows-a-partner → is-loyal (R3) → + protects-people → is-hero (R12) → sidekick (R16) | sidekick |
+| tom | is-mean → is-bad (R13); chases-others + sets-traps → is-hunter (R10) → villain (R17) | villain |
+| pink-panther | outsmarts-others → is-clever (R5); annoys-others-on-purpose → is-annoying (R9) → + never-gets-caught → trickster (R18) | trickster |
+| angelo | makes-clever-plans → is-clever (R7) → not annoying, no never-gets-caught → stops | is-clever only |
 
 Conclusions reached in more than one way:
-- muscle-man is-fighter: R1 and R3
-- chicken-head is-wise: R4 and R5
-- dark-lord is-feared: R6 and R7
-- the-savior is-hero: R8 and R10
+
+- spider-man is-fighter: R1 and R2
+- toothless is-loyal: R3 and R4
+- toothless is-hero: R11 and R12
+- tom is-bad: R13 and R14
+- pink-panther is-clever: R5 and R6
+- angelo is-clever: R7 and R8
+
+Facts that no rule uses: is-a-dragon, cant-fly-alone, never-catches-his-target, is-pink.
 
 ## 8. Facts
 
 ```
-muscle-man: 
-(has-big-muscles muscle-man) (is-bald muscle-man) (wears-hero-uniform muscle-man) (is-funny muscle-man) (gets-serious-in-fights muscle-man) (has-super-strength muscle-man)
-
-chicken-head:
-(has-long-beard chicken-head) (is-old chicken-head) (is-calm chicken-head) (lives-in-temple chicken-head)
-
-dark-lord:
-(has-dark-aura dark-lord) (wears-all-black dark-lord) (wears-mask dark-lord) (wants-to-harm-people dark-lord) (loves-sushi dark-lord)
-
-the-savior:
-(is-loved-by-everyone the-savior) (is-strongest the-savior) (fights-crime the-savior) (never-lost-a-fight the-savior) (is-selfless the-savior)
-
-hooded-stranger:
-(has-super-strength hooded-stranger) (is-selfless hooded-stranger) (never-lost-a-fight hooded-stranger)
+;; main hero
+(wears-mask spider-man) (protects-people spider-man) (fights-crime spider-man)
+(has-super-strength spider-man) (keeps-identity-secret spider-man)
+;; sidekick
+(is-a-dragon toothless) (follows-a-partner toothless) (protects-people toothless)
+(acts-like-a-pet toothless) (cant-fly-alone toothless) (fights-crime toothless)
+;; villain
+(chases-others tom) (sets-traps tom) (is-mean tom)
+(never-catches-his-target tom) (wants-to-eat-jerry tom)
+;; trickster
+(plays-pranks pink-panther) (outsmarts-others pink-panther) (never-gets-caught pink-panther)
+(is-pink pink-panther) (annoys-others-on-purpose pink-panther)
+;; not enough facts to name the role (stops at is-clever)
+(makes-clever-plans angelo) (outsmarts-adults angelo)
 ```
