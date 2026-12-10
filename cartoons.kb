@@ -39,49 +39,53 @@
 
 
 (facts
-;; -- MAIN HERO
 
-;; spider-man 
+;; spider-man --- MAIN HERO
 (wears-mask spider-man) (protects-people spider-man) (fights-crime spider-man)
 (has-super-strength spider-man) (keeps-identity-secret spider-man)
 
-;; snow white
-(cares-for-others snow-white)
-
-;; the little mermaid
-(cares-for-others ariel)
-
-;; tangled
-(sacrifices-for-others raiponce)
-
-;; frozen
-(sacrifices-for-others elsa)
-
-(cares-for-others blair-willows)
-
-
-;; toothless (SIDEKICK)
+;; how to train your dragon ---- SIDEKICK
+;; sidekick
 (is-a-dragon toothless) (follows-a-partner toothless) (protects-people toothless)
 (acts-like-a-pet toothless) (cant-fly-alone toothless) (fights-crime toothless)
 
-;; pink-panther (TRICKSTER)
+;; tom and jerry --- VILLAN
+(chases-others tom) (sets-traps tom) (is-mean tom)
+(never-catches-his-target tom) (wants-to-eat-others tom)
+
+;; the pink panther --- TRICKSTER
 (plays-pranks pink-panther) (outsmarts-others pink-panther) (never-gets-caught pink-panther)
 (is-pink pink-panther) (annoys-others-on-purpose pink-panther)
 
-
-;; -- VILLANS
-
-;; snow white
-;; tom
-(chases-others tom) (sets-traps tom) (is-mean tom)
-(never-catches-his-target tom) (wants-to-eat-others tom)
+;; snow white 
+;; --- HERO
+(cares-for-others snow-white)
+;; --- VILLAN
 (is-mean evil-queen) (envies-others evil-queen)
-;; tangled
-(is-mean mother-gothel) (envies-others mother-gothel)
-;; the little mermaid
+
+;; the little mermaid 
+;; --- HERO
+(cares-for-others ariel)
+;; --- VILLAN
 (is-mean ursula) (obsessed-with-goal ursula)
+
+;; tangled
+;; --- HERO
+(sacrifices-for-others raiponce)
+;; --- VILLAN
+(is-mean mother-gothel) (envies-others mother-gothel)
+
 ;; frozen
+;; --- HERO
+(sacrifices-for-others elsa)
+;; --- VILLAN
 (is-mean hans) (obsessed-with-goal hans)
+
+;; barbie: princess charm school
+;; --- HERO
+(cares-for-others blair-willows)
+;; --- VILLAN
+(is-mean dame-devin) (obsessed-with-goal dame-devin)
 
 ;; CAN'T CONCLUDE 
 ;; angelo (too few facts)
