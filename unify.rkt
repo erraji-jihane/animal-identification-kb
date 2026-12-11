@@ -13,8 +13,9 @@
         [(equal? a b) bindings]
         [(variable? a) (unify-var a b bindings)]
         [(variable? b) (unify-var b a bindings)]
-        [(and (pair? a) (pair? b))
-         (unify (rest a) (rest b) (unify (first a) (first b) bindings))]
+        [(and (pair? a) (pair? b))                  ; stop at the first failure
+         (let ([b1 (unify (first a) (first b) bindings)])
+           (and b1 (unify (rest a) (rest b) b1)))]
         [else #f]))
 
 (define (unify-var v x bindings)
