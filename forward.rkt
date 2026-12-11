@@ -3,7 +3,8 @@
 ;; Source: loop idea from AIMA 3rd ed., Figure 9.3 (FOL-FC-ASK)
 ;; Racket code written by Claude (AI) from that idea.
 (require "load.rkt" "unify.rkt")
-(provide forward-chain forward-facts show-forward)
+(require racket/runtime-path)
+(provide forward-chain forward-facts show-forward save-derived)
 
 (define (forward-chain)
   (define wm (make-hash))      ; holds every known fact
@@ -57,3 +58,20 @@
       (printf "~a\n" f)
       (for ([w whys] #:unless (eq? (first w) 'given)) ; a given fact has no rule to print
         (printf "   by ~a from ~a\n" (first w) (second w))))))
+
+;; write the derived facts to derived.kb (next to this file), once, after chaining.
+;; Never into the KB file: given facts and conclusions stay apart.
+(define-runtime-path derived-file "derived.kb")
+(define (save-derived [file derived-file])
+  (define wm (forward-chain))
+  (define derived                       ; every fact that is not just given
+    (for/list ([f (sort (hash-keys wm) string<? #:key (lambda (f) (format "~a" f)))]
+               #:unless (equal? (hash-ref wm f) '((given))))
+      f))
+  (with-output-to-file file #:exists 'replace
+    (lambda ()
+      (printf ";; derived.kb -- facts derived by forward chaining from ~a\n"
+              (or (getenv "KB") "animals.kb"))  ; same default as load.rkt
+      (printf ";; written by save-derived in forward.rkt; do not edit by hand\n")
+      (for ([f derived]) (writeln f))))
+  (printf "wrote ~a derived facts to ~a\n" (length derived) file))
