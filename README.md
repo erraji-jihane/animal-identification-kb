@@ -18,7 +18,7 @@ A small rule-based expert system written in Racket for Project 2 of CSC 3315. It
 | `D4-cartoon-domain.md` | The design of the cartoon domain: observations, rules, reasoning chains and the choices we made. |
 | `load.rkt` | Reads a knowledge base and indexes it in three hash tables: facts by name, rules by what they conclude, and rules by what they need. `fact-known?` checks whether an exact fact is in the file. |
 | `unify.rkt` | Unification (AIMA 3rd ed., Fig. 9.1), plus substitution and variable renaming. |
-| `forward.rkt` | Forward chaining (D2, AIMA 3rd ed., Fig. 9.3). Prints each derived fact and its rule. |
+| `forward.rkt` | Forward chaining (D2, AIMA 3rd ed., Fig. 9.3). Prints each derived fact and its rule. `save-derived` writes the derived facts to `derived.kb`. |
 | `backward.rkt` | Backward chaining (D3, AIMA 3rd ed., Fig. 9.6), with cycle detection. `query` returns every instance of a goal it can prove. |
 | `try-load.rkt` | Checks that `load.rkt` reads both knowledge bases with the right numbers of rules and facts. |
 | `tests-cartoons.rkt` | Backward-chaining tests on the cartoon knowledge base. |
@@ -77,6 +77,14 @@ racket -l racket/base -t backward.rkt -e "(query '(cheetah ?x))"
 ```
 
 With `KB` set to `cartoons.kb`, try `(query '(villain ?x))` or `(query '(main-hero ?x))`.
+
+To save the facts that forward chaining concludes, run:
+
+```
+racket -l racket/base -t forward.rkt -e "(save-derived)"
+```
+
+This writes every derived fact, but not the given ones, to `derived.kb` next to `forward.rkt`, and replaces the old `derived.kb` each time. The first line says which knowledge base the facts came from. The `.kb` knowledge base files are never changed. `derived.kb` is not in the repository: git ignores it.
 
 ## Notation
 
