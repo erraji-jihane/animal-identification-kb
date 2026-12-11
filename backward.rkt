@@ -1,4 +1,5 @@
 #lang racket
+;; Source: AIMA 3rd ed., Fig. 9.6 (FOL-BC-ASK).
 
 (require "load.rkt" "unify.rkt")
 

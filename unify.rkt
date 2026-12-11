@@ -1,4 +1,5 @@
 #lang racket
+;; Source: AIMA 3rd ed., Fig. 9.1 (unification).
 ;; A binding is a list like (?x max). unify returns the bindings or #f.
 
 (provide unify variable? substitute has-variable? rename-variables)
