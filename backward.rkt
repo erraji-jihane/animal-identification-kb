@@ -95,5 +95,20 @@
 (module+ test
   (require rackunit)
 
-  ;; Write your tests here
-)
+  (check-equal? (query '(has-hair chester))
+                '((has-hair chester)))
+
+  (check-equal? (query '(mammal chester))
+                '((mammal chester)))
+
+  (check-equal? (query '(cheetah chester))
+                '((cheetah chester)))
+
+  (check-equal? (query '(tiger tara))
+                '((tiger tara)))
+
+  (check-equal? (query '(cheetah mystery2))
+                '())
+
+  (check-equal? (query '(mammal tara))
+                '((mammal tara))))
