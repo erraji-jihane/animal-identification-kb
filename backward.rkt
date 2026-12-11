@@ -111,4 +111,7 @@
                 '())
 
   (check-equal? (query '(mammal tara))
-                '((mammal tara))))
+                '((mammal tara)))
+
+  (check-equal? (query '(cheetah ?x))
+                '((cheetah chester))))
