@@ -22,10 +22,15 @@
                   [r (matches (rest conds) b2)])
         (cons (car r) (cons f (cdr r))))))
 
-  ;; ADDED: one pass over all rules; returns #t if a new fact was added
+  ;; rules to re-check: at first all of them, later only rules that need a new fact
+  (define dirty (make-hasheq))
+  (for ([r rules]) (hash-set! dirty r #t))
+
+  ;; ADDED: one pass over the rules to re-check; returns #t if a new fact was added
   (define (one-pass)
     (define changed? #f)
-    (for ([r rules])
+    (for ([r rules] #:when (hash-ref dirty r #f))
+      (hash-remove! dirty r)
       (for ([m (matches (rule-ifs r) '())])
         (define new-fact (substitute (rule-then r) (car m)))   ; conclusion with bindings
         (define why (list (rule-name r) (cdr m)))              ; rule + facts used
@@ -36,6 +41,7 @@
           [else
            (hash-set! wm new-fact (list why))
            (add-index! new-fact)
+           (for ([r2 (rules-needing (first new-fact))]) (hash-set! dirty r2 #t)) ; rules-by-if
            (set! changed? #t)])))
     changed?)
 
