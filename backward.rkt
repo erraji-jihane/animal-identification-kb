@@ -31,23 +31,39 @@
              (search (cdr rules))))]))
   (search (rules-concluding (car goal))))
 
-(define (prove-all goals bindings)
+(define (prove-all goals bindings [visited '()])
   (cond
     [(null? goals) (list bindings)]
     [else
-     (let ([result (prove-goal (car goals) bindings)])
+     (let ([result (prove-goal (car goals) bindings visited)])
        (define (explore candidates)
          (cond
            [(null? candidates) '()]
            [else
             (append
-             (prove-all (cdr goals) (car candidates))
+             (prove-all (cdr goals) (car candidates) visited)
              (explore (cdr candidates)))]))
        (explore result))]))
 
-(define (prove-goal goal bindings)
+(define (normalize-goal goal)
+  (define names (make-hash))
+
+  (define (walk x)
+    (cond
+      [(variable? x)
+       (hash-ref! names x
+                  (lambda ()
+                    (string->symbol
+                     (format "?v~a" (hash-count names)))))]
+      [(pair? x)
+       (cons (walk (car x)) (walk (cdr x)))]
+      [else x]))
+
+  (walk goal))
+
+(define (prove-goal goal bindings [visited '()])
+  (define current (normalize-goal (substitute goal bindings)))
   (define direct (match-facts goal bindings))
-  (define candidates (match-rules goal bindings))
 
   (define (explore candidates)
     (cond
@@ -56,10 +72,13 @@
        (let ([ifs (car (car candidates))]
              [b (cadr (car candidates))])
          (append
-          (prove-all ifs b)
+          (prove-all ifs b (cons current visited))
           (explore (cdr candidates))))]))
 
-  (append direct (explore candidates)))
+  (if (member current visited)
+      direct
+      (append direct
+              (explore (match-rules goal bindings)))))
 
 (module+ test
   (require rackunit)
