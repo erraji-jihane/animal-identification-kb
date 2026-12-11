@@ -3,14 +3,14 @@
 ;; Source: loop idea from AIMA 3rd ed., Figure 9.3 (FOL-FC-ASK)
 ;; Racket code written by Claude (AI) from that idea.
 (require "load.rkt" "unify.rkt")
-(provide forward-chain show-forward)
+(provide forward-chain forward-facts show-forward)
 
 (define (forward-chain)
   (define wm (make-hash))      ; holds every known fact
   (define index (make-hash))   ; like facts-by-name - new facts are added to it
   (define (add-index! f)       ; add a fact to the index under its property name
     (hash-update! index (first f) (lambda (l) (cons f l)) '()))
-  (for ([f facts]) (hash-set! wm f '(given)) (add-index! f)) ; copy things form kb to the wm and index
+  (for ([f facts]) (hash-set! wm f '((given))) (add-index! f)) ; copy things form kb to the wm and index
 
   (define (matches conds b)
   (if (null? conds)
@@ -19,5 +19,41 @@
                   [b2 (in-value (unify (first conds) f b))]
                   #:when b2
                   [r (matches (rest conds) b2)])
-        (cons (car r) (cons f (cdr r))))))  
-)
+        (cons (car r) (cons f (cdr r))))))
+
+  ;; ADDED: one pass over all rules; returns #t if a new fact was added
+  (define (one-pass)
+    (define changed? #f)
+    (for ([r rules])
+      (for ([m (matches (rule-ifs r) '())])
+        (define new-fact (substitute (rule-then r) (car m)))   ; conclusion with bindings
+        (define why (list (rule-name r) (cdr m)))              ; rule + facts used
+        (cond
+          [(hash-has-key? wm new-fact)                         ; already known:
+           (unless (member why (hash-ref wm new-fact))         ; keep only a NEW way
+             (hash-update! wm new-fact (lambda (l) (append l (list why)))))]
+          [else
+           (hash-set! wm new-fact (list why))
+           (add-index! new-fact)
+           (set! changed? #t)])))
+    changed?)
+
+  ;; ADDED: repeat until a full pass adds nothing, then return the memory
+  (let loop ()
+    (when (one-pass) (loop)))
+  wm)
+
+;; ADDED: all known facts, sorted
+(define (forward-facts)
+  (sort (hash-keys (forward-chain))
+        string<? #:key (lambda (f) (format "~a" f))))
+
+;; ADDED: print every derived fact with the rule(s) that concluded it
+(define (show-forward)
+  (define wm (forward-chain))
+  (for ([f (forward-facts)])
+    (define whys (hash-ref wm f))
+    (unless (equal? whys '((given)))
+      (printf "~a\n" f)
+      (for ([w whys])
+        (printf "   by ~a from ~a\n" (first w) (second w))))))
