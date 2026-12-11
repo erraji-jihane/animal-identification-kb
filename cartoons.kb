@@ -1,5 +1,4 @@
 
-
 (rules 
 ;; -- traits
 (R1  (if (has-super-strength ?x))        (then (is-fighter ?x)))
@@ -33,8 +32,6 @@
 (R22 (if (sacrifices-for-others ?x))           (then (is-hero ?x)))
 
 )
-
-
 
 
 (facts
