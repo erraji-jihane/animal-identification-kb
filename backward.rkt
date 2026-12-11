@@ -2,8 +2,7 @@
 
 (require "load.rkt" "unify.rkt")
 
-(provide match-facts match-rules prove-all prove-goal)
-
+(provide match-facts match-rules prove-all prove-goal query)
 (define (match-facts goal bindings)
   (define (search facts)
     (cond
@@ -79,6 +78,19 @@
       direct
       (append direct
               (explore (match-rules goal bindings)))))
+
+(define (query goal)
+  (define results (prove-goal goal '()))
+
+  (define (convert results)
+    (cond
+      [(null? results) '()]
+      [else
+       (cons (substitute goal (car results))
+             (convert (cdr results)))]))
+
+  (remove-duplicates (convert results)))
+  
 
 (module+ test
   (require rackunit)
