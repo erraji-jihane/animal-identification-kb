@@ -3,7 +3,7 @@
 
 (require "load.rkt" "unify.rkt")
 
-(provide match-facts match-rules prove-all prove-goal query)
+(provide match-facts match-rules prove-all prove-goal query ask)
 (define (match-facts goal bindings)
   (define (search facts)
     (cond
@@ -91,6 +91,19 @@
              (convert (cdr results)))]))
 
   (remove-duplicates (convert results)))
+
+;; Not from an outside source. Written by Claude (AI); the need for it
+;; (the closed-world problem) was raised by Jihane.
+;; Like query, but says what an empty answer means.
+(define (ask goal)
+  (define answers (query goal))
+  (cond
+    [(null? answers)
+     (printf "No proof found for ~a. This does not mean it is false, only that the KB cannot prove it.\n" goal)
+     '()]
+    [else
+     (for ([a (in-list answers)]) (printf "~a\n" a))
+     answers]))
   
 
 (module+ test
