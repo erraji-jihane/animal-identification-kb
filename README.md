@@ -7,7 +7,7 @@ A small rule-based expert system written in Racket for Project 2 of CSC 3315. It
 - **Badr:** backward chaining (D3, `backward.rkt`).
 - **Reda:** the cartoon domain design (D4, `D4-cartoon-domain.md`).
 - **Kaouthar:** finished forward chaining (D2, `forward.rkt`).
-- **Jihane:** the animal knowledge base, loader, unification and tests (D1), the cartoon knowledge base (`cartoons.kb`), and this repository.
+- **Jihane:** the animal knowledge base, loader and unification (D1), the cartoon knowledge base (`cartoons.kb`), and this repository.
 
 ## What's in it
 
