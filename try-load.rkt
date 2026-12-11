@@ -1,39 +1,59 @@
 #lang racket
-;; try-load.rkt -- check that load.rkt reads each KB file
-;; Run: racket try-load.rkt
-(require racket/runtime-path)
-(define-runtime-path loader "load.rkt")
+;; forward.rkt -- forward chaining
+;; Source: loop idea from AIMA 3rd ed., Figure 9.3 (FOL-FC-ASK)
+;; Racket code written by Claude (AI) from that idea.
+(require "load.rkt" "unify.rkt")
+(provide forward-chain forward-facts show-forward)
 
-;; Load load.rkt in a fresh namespace with KB set to kb (#f = not set),
-;; so each KB file is read on its own. Returns the rule and fact counts.
-(define (load-kb kb)
-  (parameterize ([current-namespace (make-base-namespace)]
-                 [current-environment-variables
-                  (environment-variables-copy (current-environment-variables))])
-    (if kb
-        (putenv "KB" kb)
-        (environment-variables-set! (current-environment-variables) #"KB" #f))
-    (values (length (dynamic-require loader 'rules))
-            (length (dynamic-require loader 'facts)))))
+(define (forward-chain)
+  (define wm (make-hash))      ; holds every known fact
+  (define index (make-hash))   ; like facts-by-name - new facts are added to it
+  (define (add-index! f)       ; add a fact to the index under its property name
+    (hash-update! index (first f) (lambda (l) (cons f l)) '()))
+  (for ([f facts]) (hash-set! wm f '((given))) (add-index! f)) ; copy things form kb to the wm and index
 
-(define (check name kb want-rules want-facts)
-  (define-values (r f) (load-kb kb))
-  (define ok (and (= r want-rules) (= f want-facts)))
-  (printf "~a  ~a: ~a rules (want ~a), ~a facts (want ~a)\n"
-          (if ok "PASS" "FAIL") name r want-rules f want-facts)
-  ok)
+  (define (matches conds b)
+  (if (null? conds)
+      (list (cons b '()))
+      (for*/list ([f (hash-ref index (first (first conds)) '())]
+                  [b2 (in-value (unify (first conds) f b))]
+                  #:when b2
+                  [r (matches (rest conds) b2)])
+        (cons (car r) (cons f (cdr r))))))
 
-(define (check-missing kb)
-  (define ok
-    (with-handlers ([exn:fail:filesystem? (lambda (e) #t)])
-      (load-kb kb)
-      #f))
-  (printf "~a  ~a: loading a missing file gives an error\n" (if ok "PASS" "FAIL") kb)
-  ok)
+  ;; ADDED: one pass over all rules; returns #t if a new fact was added
+  (define (one-pass)
+    (define changed? #f)
+    (for ([r rules])
+      (for ([m (matches (rule-ifs r) '())])
+        (define new-fact (substitute (rule-then r) (car m)))   ; conclusion with bindings
+        (define why (list (rule-name r) (cdr m)))              ; rule + facts used
+        (cond
+          [(hash-has-key? wm new-fact)                         ; already known:
+           (unless (member why (hash-ref wm new-fact))         ; keep only a NEW way
+             (hash-update! wm new-fact (lambda (l) (append l (list why)))))]
+          [else
+           (hash-set! wm new-fact (list why))
+           (add-index! new-fact)
+           (set! changed? #t)])))
+    changed?)
 
-(define results
-  (list (check "animals.kb (KB not set)" #f 15 37)
-        (check "cartoons.kb" "cartoons.kb" 22 38)
-        (check-missing "nope.kb")))
+  ;; ADDED: repeat until a full pass adds nothing, then return the memory
+  (let loop ()
+    (when (one-pass) (loop)))
+  wm)
 
-(unless (andmap values results) (exit 1))
+;; ADDED: all known facts, sorted
+(define (forward-facts)
+  (sort (hash-keys (forward-chain))
+        string<? #:key (lambda (f) (format "~a" f))))
+
+;; ADDED: print every derived fact with the rule(s) that concluded it
+(define (show-forward)
+  (define wm (forward-chain))
+  (for ([f (forward-facts)])
+    (define whys (hash-ref wm f))
+    (unless (equal? whys '((given)))
+      (printf "~a\n" f)
+      (for ([w whys])
+        (printf "   by ~a from ~a\n" (first w) (second w))))))
