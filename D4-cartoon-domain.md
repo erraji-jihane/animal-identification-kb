@@ -20,7 +20,7 @@ We have two kinds of cartoons. The first five (Spider-Man, Toothless, Tom, Pink 
 | ariel | The Little Mermaid | A mermaid princess who is kind to others | is-hero |
 | ursula | The Little Mermaid | A sea witch who is mean and wants to get what she wants at any cost | villain |
 | raiponce | Tangled | A princess with long hair who gives something up for others | is-hero |
-| mother-gothel | Tangled | The woman who keeps Raiponce locked up because she is jealous | villain |
+| mother-gothel | Tangled | The woman who keeps Raiponce locked up to use the magic in her hair and stay young | villain |
 | elsa | Frozen | A queen with ice powers who isolates herself to keep others safe | is-hero |
 | hans | Frozen | A prince who is mean and obsessed with getting the throne | villain |
 | blair-willows | Barbie: Princess Charm School | A girl who wins a place at the Princess Charm School | is-hero |
@@ -55,8 +55,8 @@ These are the facts we write ourselves in the facts block. No rule concludes the
 | outsmarts-adults | Beats the adults around him by being smarter | angelo |
 | cares-for-others | Looks after others, is kind | snow-white, ariel, blair-willows |
 | sacrifices-for-others | Gives something up for someone else | raiponce, elsa |
-| envies-others | Is jealous of someone | evil-queen, mother-gothel |
-| obsessed-with-goal | Will do anything to get what he wants | ursula, hans, dame-devin |
+| envies-others | Is jealous of someone | evil-queen |
+| obsessed-with-goal | Will do anything to get what he wants | ursula, hans, dame-devin, mother-gothel |
 
 ## 4. In-between conclusions
 
@@ -128,8 +128,8 @@ For the second group of heroes the answer is `is-hero`. It is an in-between conc
 | tom | is-mean → is-bad (R13); chases-others + sets-traps → is-hunter (R10) → villain (R17) | villain |
 | pink-panther | outsmarts-others → is-clever (R5); annoys-others-on-purpose → is-annoying (R9) → + never-gets-caught → trickster (R18) | trickster |
 | angelo | makes-clever-plans → is-clever (R7) → not annoying, no never-gets-caught → stops | is-clever only |
-| evil-queen, mother-gothel | is-mean → is-bad (R13) → + envies-others → villain (R20) | villain |
-| ursula, hans, dame-devin | is-mean → is-bad (R13) → + obsessed-with-goal → villain (R19) | villain |
+| evil-queen | is-mean → is-bad (R13) → + envies-others → villain (R20) | villain |
+| ursula, hans, dame-devin, mother-gothel | is-mean → is-bad (R13) → + obsessed-with-goal → villain (R19) | villain |
 | snow-white, ariel, blair-willows | cares-for-others → is-hero (R21) | is-hero |
 | raiponce, elsa | sacrifices-for-others → is-hero (R22) | is-hero |
 
@@ -176,7 +176,7 @@ The file is `cartoons.kb`. It has 22 rules and 38 facts.
 (is-mean ursula) (obsessed-with-goal ursula)
 ;; tangled
 (sacrifices-for-others raiponce)
-(is-mean mother-gothel) (envies-others mother-gothel)
+(is-mean mother-gothel) (obsessed-with-goal mother-gothel)
 ;; frozen
 (sacrifices-for-others elsa)
 (is-mean hans) (obsessed-with-goal hans)
