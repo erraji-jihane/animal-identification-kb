@@ -1,8 +1,13 @@
 # Rule-Based Expert System in Racket
 
-A small rule-based expert system written in Racket for Project 2 of CSC 3315. It has two knowledge bases: one identifies animals from their properties (D1), and the other works out the role a cartoon character plays in its show (D4).
+A small rule-based expert system written in Racket for Project 2 of CSC 3315. It has two knowledge bases: one identifies animals from their properties (D1), and the other works out the role a cartoon character plays in its show (D4). It reasons over them with forward chaining (D2) and backward chaining (D3).
 
-Team: Badr, Reda, Kaouthar, Jihane.
+## Team
+
+- **Badr:** backward chaining (D3, `backward.rkt`).
+- **Reda:** the cartoon domain design (D4, `D4-cartoon-domain.md`).
+- **Kaouthar:** finished forward chaining (D2, `forward.rkt`).
+- **Jihane:** the animal knowledge base, loader, unification and tests (D1), the cartoon knowledge base (`cartoons.kb`), and this repository.
 
 ## What's in it
 
@@ -11,11 +16,12 @@ Team: Badr, Reda, Kaouthar, Jihane.
 | `animals.kb` | The animal knowledge base (D1): 15 rules and 37 facts about the test animals. |
 | `cartoons.kb` | The cartoon knowledge base (D4): 22 rules and 38 facts about the characters. |
 | `D4-cartoon-domain.md` | The design of the cartoon domain: observations, rules, reasoning chains and the choices we made. |
-| `load.rkt` | Reads a knowledge base and indexes it in three hash tables: facts by name, rules by what they conclude, and rules by what they need. |
+| `load.rkt` | Reads a knowledge base and indexes it in three hash tables: facts by name, rules by what they conclude, and rules by what they need. `fact-known?` checks whether an exact fact is in the file. |
 | `unify.rkt` | Unification (AIMA 3rd ed., Fig. 9.1), plus substitution and variable renaming. |
-| `forward.rkt` | Forward chaining (AIMA 3rd ed., Fig. 9.3). Not finished yet. |
-| `tests.rkt` | RackUnit tests for unification and for loading the animal knowledge base. |
+| `forward.rkt` | Forward chaining (D2, AIMA 3rd ed., Fig. 9.3). Prints each derived fact and its rule. |
+| `backward.rkt` | Backward chaining (D3, AIMA 3rd ed., Fig. 9.6), with cycle detection. `query` returns every instance of a goal it can prove. |
 | `try-load.rkt` | Checks that `load.rkt` reads both knowledge bases with the right numbers of rules and facts. |
+| `tests-cartoons.rkt` | Backward-chaining tests on the cartoon knowledge base. |
 
 Each `.kb` file has two blocks, written as Racket lists:
 
@@ -47,11 +53,30 @@ unset KB                     # back to animals.kb
 You need [Racket](https://racket-lang.org/). From the repository folder, run:
 
 ```
-raco test tests.rkt
-racket try-load.rkt
+raco test .
 ```
 
-Run `tests.rkt` with `KB` not set: its tests expect the animal knowledge base. `try-load.rkt` sets `KB` itself for each check.
+This runs every test in the folder and `try-load.rkt`. Run it with `KB` not set: most tests expect the animal knowledge base. `try-load.rkt` and `tests-cartoons.rkt` set `KB` themselves.
+
+The tests sit in a `(module+ test ...)` block at the bottom of the file they check: `unify.rkt`, `load.rkt` and `backward.rkt` each have one. The cartoon tests are in `tests-cartoons.rkt`. To run one file's tests, use `raco test unify.rkt`, for example. `racket unify.rkt` runs nothing, because `racket` skips the test block.
+
+## Running forward and backward chaining
+
+These commands work in PowerShell and in Bash. They use the animal knowledge base unless `KB` is set.
+
+Forward chaining prints every derived fact, each with the rule that concluded it and the facts it used:
+
+```
+racket -l racket/base -t forward.rkt -e "(show-forward)"
+```
+
+Backward chaining answers one question. This prints `'((cheetah chester))`:
+
+```
+racket -l racket/base -t backward.rkt -e "(query '(cheetah ?x))"
+```
+
+With `KB` set to `cartoons.kb`, try `(query '(villain ?x))` or `(query '(main-hero ?x))`.
 
 ## Notation
 
@@ -108,3 +133,4 @@ The cartoon knowledge base answers the question "What role does a cartoon charac
 | tom, evil-queen, ursula, mother-gothel, hans, dame-devin | villain |
 | snow-white, ariel, raiponce, elsa, blair-willows | is-hero |
 | angelo | is-clever only: not enough facts to name the role |
+
