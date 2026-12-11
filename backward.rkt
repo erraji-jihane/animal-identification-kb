@@ -2,7 +2,7 @@
 
 (require "load.rkt" "unify.rkt")
 
-(provide match-facts match-rules)
+(provide match-facts match-rules prove-all prove-goal)
 
 (define (match-facts goal bindings)
   (define (search facts)
@@ -44,6 +44,22 @@
              (prove-all (cdr goals) (car candidates))
              (explore (cdr candidates)))]))
        (explore result))]))
+
+(define (prove-goal goal bindings)
+  (define direct (match-facts goal bindings))
+  (define candidates (match-rules goal bindings))
+
+  (define (explore candidates)
+    (cond
+      [(null? candidates) '()]
+      [else
+       (let ([ifs (car (car candidates))]
+             [b (cadr (car candidates))])
+         (append
+          (prove-all ifs b)
+          (explore (cdr candidates))))]))
+
+  (append direct (explore candidates)))
 
 (module+ test
   (require rackunit)
