@@ -55,5 +55,5 @@
     (define whys (hash-ref wm f))
     (unless (equal? whys '((given)))
       (printf "~a\n" f)
-      (for ([w whys])
+      (for ([w whys] #:unless (eq? (first w) 'given)) ; a given fact has no rule to print
         (printf "   by ~a from ~a\n" (first w) (second w))))))
