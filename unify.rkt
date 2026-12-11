@@ -45,11 +45,10 @@
         [else #f]))
 
 ;; fresh variable names for each use of a rule (used later by backward chaining)
-(define counter 0)
 (define (rename-variables x)
-  (set! counter (add1 counter))
+  (define new-names (make-hasheq))      ; same variable -> same new name within one call
   (define (walk t)
-    (cond [(variable? t) (string->symbol (format "~a_~a" t counter))]
+    (cond [(variable? t) (hash-ref! new-names t (lambda () (gensym t)))]
           [(pair? t) (cons (walk (first t)) (walk (rest t)))]
           [else t]))
   (walk x))
