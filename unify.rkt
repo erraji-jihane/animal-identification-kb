@@ -51,3 +51,15 @@
           [(pair? t) (cons (walk (first t)) (walk (rest t)))]
           [else t]))
   (walk x))
+
+;; tests -- run with: raco test unify.rkt
+(module+ test
+  (require rackunit)
+  (check-equal? (unify '(has-hair ?x) '(has-hair max)) '((?x max)))
+  (check-equal? (unify '(has-hair max) '(has-hair max)) '())
+  (check-false  (unify '(has-hair ?x) '(eats-meat max)))      ; different names
+  (check-false  (unify '(has-hair leo) '(has-hair max)))      ; different individuals
+  (check-false  (unify '(p ?x ?x) '(p a b)))                  ; conflicting binding
+  (check-equal? (unify '(p ?x ?x) '(p a a)) '((?x a)))
+  (check-false  (unify '?x '(f ?x)))                          ; occurs check
+  (check-equal? (substitute '(mammal ?x) '((?x max))) '(mammal max)))
