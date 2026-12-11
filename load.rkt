@@ -1,7 +1,7 @@
 #lang racket
 
 (require racket/runtime-path)
-(provide (struct-out rule) facts rules facts-for rules-concluding rules-needing)
+(provide (struct-out rule) facts rules facts-for rules-concluding rules-needing fact-known?)
 
 (define-runtime-path kb-file (or (getenv "KB") "animals.kb"))
 (define data (file->list kb-file))
@@ -32,6 +32,10 @@
 (define (rules-concluding name) (hash-ref rules-by-then name '()))
 (define (rules-needing name) (hash-ref rules-by-if name '()))
 
+;; hash set of whole facts: is this exact fact in the KB file? (given facts only)
+(define known-facts (list->set facts))
+(define (fact-known? f) (set-member? known-facts f))
+
 ;; tests -- run with: raco test load.rkt (KB not set: they expect animals.kb)
 (module+ test
   (require rackunit)
@@ -40,4 +44,7 @@
   (check-equal? (length (rules-concluding 'bird)) 2)          ; R3, R4
   (check-equal? (length (rules-needing 'mammal)) 6)           ; R5 to R10
   (check-not-false (member '(has-hair chester) (facts-for 'has-hair)))
-  (check-equal? (facts-for 'no-such-name) '()))
+  (check-equal? (facts-for 'no-such-name) '())
+  (check-true  (fact-known? '(has-hair chester)))
+  (check-false (fact-known? '(has-hair leo)))
+  (check-false (fact-known? '(mammal chester))))             ; derived, not given
