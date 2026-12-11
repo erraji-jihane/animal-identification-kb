@@ -14,8 +14,8 @@
 (define rules (map parse-rule (block 'rules)))
 
 ;; lookup tables
-(define (add! table key val)
-  (hash-update! table key (lambda (l) (append l (list val))) '()))
+(define (add! table key val)         ; cons is O(1); lists come out newest first
+  (hash-update! table key (lambda (l) (cons val l)) '()))
 (define facts-by-name (make-hash))   ; name -> facts starting with it
 (define rules-by-then (make-hash))   ; name -> rules that conclude it
 (define rules-by-if (make-hash))     ; name -> rules that need it in an "if"
@@ -23,6 +23,10 @@
 (for ([r rules])
   (add! rules-by-then (first (rule-then r)) r)
   (for ([c (remove-duplicates (map first (rule-ifs r)))]) (add! rules-by-if c r)))
+;; reverse each list once, so lookups give results in file order
+(for* ([table (list facts-by-name rules-by-then rules-by-if)]
+       [key (hash-keys table)])
+  (hash-update! table key reverse))
 
 (define (facts-for name) (hash-ref facts-by-name name '()))
 (define (rules-concluding name) (hash-ref rules-by-then name '()))
